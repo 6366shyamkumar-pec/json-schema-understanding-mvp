@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Schema Understanding</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">FASTAPI · LLM · PYVIS</p>
+      <h1>JSON Schema Understanding</h1>
+      <p class="sub">Upload a schema, review the AI's understanding, approve it, and explore its 2D structure.</p>
+    </header>
+
+    <section class="panel">
+      <h2>1. Upload JSON schema</h2>
+      <input type="file" id="schemaFile" accept=".json,application/json">
+      <button id="analyzeBtn">Analyse schema</button>
+      <p id="status" class="status">Ready. Choose a JSON schema file to begin.</p>
+    </section>
+
+    <section class="panel hidden" id="abstractPanel">
+      <h2>2. Review and correct the abstract</h2>
+      <p class="hint">Read the explanation. You can edit it before approving.</p>
+      <textarea id="abstractText" rows="9"></textarea>
+      <div class="actions">
+        <button id="approveBtn">Approve abstract</button>
+        <span id="approvalStatus" class="status"></span>
+      </div>
+      <p id="stats" class="hint"></p>
+    </section>
+
+    <section class="panel hidden" id="visualPanel">
+      <h2>3. 2D schema representation</h2>
+      <button id="visualBtn">Generate 2D diagram</button>
+      <iframe id="diagram" title="Interactive schema diagram" class="diagram hidden"></iframe>
+    </section>
+
+    <section class="panel hidden" id="queryPanel">
+      <h2>4. Ask a question about the schema</h2>
+      <p class="hint">Try: “Which fields belong to customer?” or “What is the type of amount?”</p>
+      <div class="query-row">
+        <input id="question" type="text" placeholder="Ask a question about this schema...">
+        <button id="askBtn">Ask</button>
+      </div>
+      <pre id="answer" class="answer"></pre>
+    </section>
+
+    <footer>
+      MVP note: Demo mode uses Python-generated structural analysis when no LLM API is configured.
+      Schema-only uploads describe structure, not actual record values.
+    </footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>

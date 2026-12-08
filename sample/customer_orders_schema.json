@@ -1,0 +1,26 @@
+{
+  "title": "Customer Order Schema",
+  "type": "object",
+  "properties": {
+    "customer": {
+      "type": "object",
+      "properties": {
+        "customer_id": {"type": "integer"},
+        "customer_name": {"type": "string"},
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "order_id": {"type": "integer"},
+              "amount": {"type": "number"},
+              "status": {"type": "string"}
+            },
+            "required": ["order_id", "amount"]
+          }
+        }
+      },
+      "required": ["customer_id", "customer_name"]
+    }
+  }
+}
