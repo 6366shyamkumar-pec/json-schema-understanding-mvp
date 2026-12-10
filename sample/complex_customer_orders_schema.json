@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Complex Customer Order Schema",
+  "description": "A customer profile with addresses and orders, using reusable definitions and validation constraints.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "customer": {
+      "$ref": "#/$defs/Customer"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "web",
+            "mobile",
+            "branch"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "source"
+      ]
+    }
+  },
+  "required": [
+    "customer"
+  ],
+  "$defs": {
+    "Customer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "customer_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "silver",
+            "gold"
+          ]
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Address"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Order"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "customer_id",
+        "customer_name",
+        "orders"
+      ]
+    },
+    "Address": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "home",
+            "work",
+            "other"
+          ]
+        },
+        "line1": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        }
+      },
+      "required": [
+        "type",
+        "line1",
+        "city"
+      ]
+    },
+    "Order": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "order_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "processing",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OrderItem"
+          },
+          "minItems": 1
+        },
+        "payment": {
+          "$ref": "#/$defs/Payment"
+        },
+        "total_amount": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "order_id",
+        "status",
+        "items",
+        "total_amount"
+      ]
+    },
+    "OrderItem": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "unit_price": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity",
+        "unit_price"
+      ]
+    },
+    "Payment": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "card",
+            "upi",
+            "net_banking",
+            "cash"
+          ]
+        },
+        "payment_status": {
+          "type": "string",
+          "enum": [
+            "unpaid",
+            "paid",
+            "refunded"
+          ]
+        },
+        "transaction_reference": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "payment_status"
+      ]
+    }
+  }
+}
