@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "University Management Network",
+  "description": "A larger schema with reusable definitions and references between students, courses, departments, faculty, and enrolments.",
+  "type": "object",
+  "required": [
+    "universityId",
+    "departments",
+    "students",
+    "courses",
+    "enrolments"
+  ],
+  "properties": {
+    "universityId": {
+      "type": "string"
+    },
+    "departments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Department"
+      }
+    },
+    "students": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Student"
+      }
+    },
+    "courses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Course"
+      }
+    },
+    "faculty": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Faculty"
+      }
+    },
+    "enrolments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Enrolment"
+      }
+    }
+  },
+  "$defs": {
+    "Department": {
+      "type": "object",
+      "required": [
+        "departmentId",
+        "name"
+      ],
+      "properties": {
+        "departmentId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "courseIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "facultyIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Student": {
+      "type": "object",
+      "required": [
+        "studentId",
+        "name",
+        "departmentId"
+      ],
+      "properties": {
+        "studentId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "departmentId": {
+          "type": "string"
+        },
+        "enrolmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contact": {
+          "$ref": "#/$defs/Contact"
+        }
+      }
+    },
+    "Course": {
+      "type": "object",
+      "required": [
+        "courseId",
+        "title",
+        "departmentId"
+      ],
+      "properties": {
+        "courseId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "departmentId": {
+          "type": "string"
+        },
+        "facultyId": {
+          "type": "string"
+        },
+        "prerequisiteCourseIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "credits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        }
+      }
+    },
+    "Faculty": {
+      "type": "object",
+      "required": [
+        "facultyId",
+        "name",
+        "departmentId"
+      ],
+      "properties": {
+        "facultyId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "departmentId": {
+          "type": "string"
+        },
+        "courseIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Enrolment": {
+      "type": "object",
+      "required": [
+        "enrolmentId",
+        "studentId",
+        "courseId",
+        "semester"
+      ],
+      "properties": {
+        "enrolmentId": {
+          "type": "string"
+        },
+        "studentId": {
+          "type": "string"
+        },
+        "courseId": {
+          "type": "string"
+        },
+        "semester": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F",
+            "Pending"
+          ]
+        }
+      }
+    },
+    "Contact": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "address": {
+          "$ref": "#/$defs/Address"
+        }
+      }
+    },
+    "Address": {
+      "type": "object",
+      "properties": {
+        "building": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "postalCode": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

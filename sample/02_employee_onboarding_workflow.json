@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Employee Onboarding Workflow",
+  "description": "A workflow-oriented schema describing onboarding stages, tasks, approvals, and notifications.",
+  "type": "object",
+  "required": [
+    "workflowId",
+    "employee",
+    "stages"
+  ],
+  "properties": {
+    "workflowId": {
+      "type": "string",
+      "description": "Unique onboarding workflow identifier."
+    },
+    "employee": {
+      "type": "object",
+      "required": [
+        "employeeId",
+        "name",
+        "department"
+      ],
+      "properties": {
+        "employeeId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "joiningDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "manager": {
+          "type": "string"
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "description": "Ordered onboarding stages from initiation to completion.",
+      "items": {
+        "type": "object",
+        "required": [
+          "stageId",
+          "stageName",
+          "sequence",
+          "tasks"
+        ],
+        "properties": {
+          "stageId": {
+            "type": "string"
+          },
+          "stageName": {
+            "type": "string",
+            "enum": [
+              "preboarding",
+              "documentation",
+              "IT_setup",
+              "orientation",
+              "completion"
+            ]
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "blocked",
+              "completed"
+            ]
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "taskId",
+                "taskName",
+                "owner",
+                "status"
+              ],
+              "properties": {
+                "taskId": {
+                  "type": "string"
+                },
+                "taskName": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "completed",
+                    "rejected"
+                  ]
+                },
+                "dueDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "requiresApproval": {
+                  "type": "boolean"
+                },
+                "approval": {
+                  "type": "object",
+                  "properties": {
+                    "approver": {
+                      "type": "string"
+                    },
+                    "decision": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "approved",
+                        "rejected"
+                      ]
+                    },
+                    "comments": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "completionCondition": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": [
+              "task_assigned",
+              "approval_required",
+              "stage_completed",
+              "workflow_completed"
+            ]
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "sms",
+              "in_app"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

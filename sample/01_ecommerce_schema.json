@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "E-Commerce Order Management",
+  "description": "A business schema for customers, shopping carts, products, orders, payments, and delivery.",
+  "type": "object",
+  "required": [
+    "customer",
+    "orders"
+  ],
+  "properties": {
+    "customer": {
+      "type": "object",
+      "description": "Customer profile and contact information.",
+      "required": [
+        "customerId",
+        "fullName",
+        "email"
+      ],
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "description": "Unique customer identifier."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Customer's full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Primary email address."
+        },
+        "phone": {
+          "type": "string"
+        },
+        "address": {
+          "type": "object",
+          "required": [
+            "street",
+            "city",
+            "postalCode"
+          ],
+          "properties": {
+            "street": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postalCode": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "orders": {
+      "type": "array",
+      "description": "Orders placed by the customer.",
+      "items": {
+        "type": "object",
+        "required": [
+          "orderId",
+          "items",
+          "status",
+          "totalAmount"
+        ],
+        "properties": {
+          "orderId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "processing",
+              "shipped",
+              "delivered",
+              "cancelled"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "productId",
+                "quantity",
+                "unitPrice"
+              ],
+              "properties": {
+                "productId": {
+                  "type": "string"
+                },
+                "productName": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "discount": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "totalAmount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "payment": {
+            "type": "object",
+            "properties": {
+              "paymentId": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "card",
+                  "upi",
+                  "netbanking",
+                  "wallet"
+                ]
+              },
+              "paymentStatus": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "successful",
+                  "failed",
+                  "refunded"
+                ]
+              }
+            }
+          },
+          "delivery": {
+            "type": "object",
+            "properties": {
+              "trackingId": {
+                "type": "string"
+              },
+              "courier": {
+                "type": "string"
+              },
+              "estimatedDelivery": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string",
+          "default": "INR"
+        }
+      }
+    }
+  }
+}

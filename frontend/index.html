@@ -1,58 +1,185 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSON Schema Understanding</title>
-  <link rel="stylesheet" href="/static/style.css">
+
+  <!-- Updated stylesheet reference -->
+  <link rel="stylesheet" href="/static/style.css?v=2">
 </head>
+
 <body>
   <main class="container">
+
     <header>
-      <p class="eyebrow">FASTAPI · LLM · PYVIS</p>
+      <p class="eyebrow">FASTAPI · LLM · INTERACTIVE SCHEMA EXPLORER</p>
       <h1>JSON Schema Understanding</h1>
-      <p class="sub">Upload a schema, review the AI's understanding, approve it, and explore its 2D structure.</p>
+      <p class="sub">
+        Upload a schema, review the AI's understanding, approve it,
+        and explore its structure through interactive visualizations.
+      </p>
     </header>
 
+    <!-- 1. UPLOAD -->
     <section class="panel">
       <h2>1. Upload JSON schema</h2>
+
       <input type="file" id="schemaFile" accept=".json,application/json">
+
       <button id="analyzeBtn">Analyse schema</button>
-      <p id="status" class="status">Ready. Choose a JSON schema file to begin.</p>
+
+      <p id="status" class="status">
+        Ready. Choose a JSON schema file to begin.
+      </p>
     </section>
 
+    <!-- 2. ABSTRACT -->
     <section class="panel hidden" id="abstractPanel">
       <h2>2. Review and correct the abstract</h2>
-      <p class="hint">Read the explanation. You can edit it before approving.</p>
+
+      <p class="hint">
+        Read the explanation. You can edit it before approving.
+      </p>
+
       <textarea id="abstractText" rows="9"></textarea>
+
       <div class="actions">
         <button id="approveBtn">Approve abstract</button>
         <span id="approvalStatus" class="status"></span>
       </div>
+
       <p id="stats" class="hint"></p>
     </section>
 
+    <!-- 3. VISUALIZATION -->
     <section class="panel hidden" id="visualPanel">
-      <h2>3. 2D schema representation</h2>
-      <button id="visualBtn">Generate 2D diagram</button>
-      <iframe id="diagram" title="Interactive schema diagram" class="diagram hidden"></iframe>
+
+      <div class="visual-heading">
+        <div>
+          <h2>3. Interactive schema visualization</h2>
+
+          <p class="hint">
+            Explore the graph, select different representations,
+            and hover or click nodes to inspect their verified details.
+          </p>
+        </div>
+
+        <button id="visualBtn">
+          Generate recommended view
+        </button>
+      </div>
+
+      <!-- AI RECOMMENDATION -->
+      <div id="recommendationBox" class="recommendation hidden">
+
+        <div class="recommendation-topline">
+          <span class="recommendation-label">
+            AI visualization recommendation
+          </span>
+
+          <span id="recommendationMode" class="mode-pill"></span>
+        </div>
+
+        <p id="recommendationReason"></p>
+
+        <p id="recommendationSource" class="recommendation-source"></p>
+
+      </div>
+
+      <!-- VISUALIZATION MODE CONTROLS -->
+      <div
+        id="viewControls"
+        class="view-controls hidden"
+        aria-label="Visualization modes"
+      >
+
+        <button class="view-btn" data-mode="tree">
+          Hierarchical Tree
+        </button>
+
+        <button class="view-btn" data-mode="flowchart">
+          Flowchart
+        </button>
+
+        <button class="view-btn" data-mode="network">
+          Network Graph
+        </button>
+
+      </div>
+
+      <p id="visualStatus" class="status"></p>
+
+      <!-- GRAPH DISPLAY -->
+      <iframe
+        id="diagram"
+        title="Interactive schema diagram"
+        class="diagram hidden"
+      ></iframe>
+
+      <!-- LEGEND -->
+      <div class="graph-legend">
+
+        <span>
+          <i class="legend-dot object-dot"></i>
+          Object
+        </span>
+
+        <span>
+          <i class="legend-dot array-dot"></i>
+          Array
+        </span>
+
+        <span>
+          <i class="legend-dot scalar-dot"></i>
+          Primitive value
+        </span>
+
+        <span>
+          <i class="legend-dot optional-dot"></i>
+          Optional field border
+        </span>
+
+      </div>
+
     </section>
 
+    <!-- 4. QUESTIONS -->
     <section class="panel hidden" id="queryPanel">
+
       <h2>4. Ask a question about the schema</h2>
-      <p class="hint">Try: “Which fields belong to customer?” or “What is the type of amount?”</p>
+
+      <p class="hint">
+        Try: "Which fields belong to customer?"
+        or "What is the type of amount?"
+      </p>
+
       <div class="query-row">
-        <input id="question" type="text" placeholder="Ask a question about this schema...">
+
+        <input
+          id="question"
+          type="text"
+          placeholder="Ask a question about this schema..."
+        >
+
         <button id="askBtn">Ask</button>
+
       </div>
+
       <pre id="answer" class="answer"></pre>
+
     </section>
 
     <footer>
-      MVP note: Demo mode uses Python-generated structural analysis when no LLM API is configured.
-      Schema-only uploads describe structure, not actual record values.
+      Demo mode uses Python-generated structural facts when no LLM API is configured.
+      Schema-only uploads describe structure, not actual record values or database relationships.
     </footer>
+
   </main>
-  <script src="/static/script.js"></script>
+
+  <!-- Updated script reference to avoid browser cache -->
+  <script src="/static/script.js?v=2"></script>
+
 </body>
 </html>
